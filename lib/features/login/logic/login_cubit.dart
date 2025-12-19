@@ -2,6 +2,7 @@
 import 'package:banking_app/core/helpers/constants.dart';
 import 'package:banking_app/core/helpers/sharedpreference.dart';
 import 'package:banking_app/core/networking/dio_factory.dart';
+import 'package:banking_app/core/notifications/notification_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/networking/api_result.dart';
@@ -36,7 +37,8 @@ class LoginCubit extends Cubit<LoginState> {
 
     response.when(
       success: (loginResponse) async {
-        // await SharedPrefHelper.setSecuredString(SharedPrefKeys.userToken, loginResponse.token);  
+        // await SharedPrefHelper.setSec
+        //uredString(SharedPrefKeys.userToken, loginResponse.token);  
         await SharedPrefHelper.setData('role', loginResponse.role);
         await saveUserToken(loginResponse.token);
         emit(LoginState.success(loginResponse));

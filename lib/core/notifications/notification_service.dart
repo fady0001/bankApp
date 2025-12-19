@@ -52,7 +52,7 @@ class NotificationService implements NotificationSubject {
     // توكين الجهاز
     final token = await FirebaseMessaging.instance.getToken();
     if (token != null) await _saveDeviceToken(token);
-
+  if (token != null) await saveDeviceTokenAfterLogin();
     FirebaseMessaging.instance.onTokenRefresh.listen(_saveDeviceToken);
 
     // الاستماع للإشعارات
@@ -70,13 +70,14 @@ class NotificationService implements NotificationSubject {
   // ------------------------
   Future<void> _initLocalNotifications() async {
     const AndroidInitializationSettings androidSettings =
-        AndroidInitializationSettings('ic_stat_shakawi');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    final DarwinInitializationSettings iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
+    final DarwinInitializationSettings iosSettings =
+        DarwinInitializationSettings(
+          requestAlertPermission: true,
+          requestBadgePermission: true,
+          requestSoundPermission: true,
+        );
 
     final InitializationSettings initSettings = InitializationSettings(
       android: androidSettings,
@@ -90,16 +91,16 @@ class NotificationService implements NotificationSubject {
     final String? title = data['title']?.toString() ?? 'إشعار جديد';
     final String? body = data['body']?.toString() ?? '';
 
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'default_channel_id',
-      'Default Notifications',
-      importance: Importance.high,
-      priority: Priority.high,
-      showWhen: true,
-      enableVibration: true,
-      playSound: true,
-     
-    );
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'default_channel_id',
+          'Default Notifications',
+          importance: Importance.high,
+          priority: Priority.high,
+          showWhen: true,
+          enableVibration: true,
+          playSound: true,
+        );
 
     const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
       presentAlert: true,
@@ -107,12 +108,20 @@ class NotificationService implements NotificationSubject {
       presentSound: true,
     );
 
-    final NotificationDetails platformDetails =
-        NotificationDetails(android: androidDetails, iOS: iosDetails);
+    final NotificationDetails platformDetails = NotificationDetails(
+      android: androidDetails,
+      iOS: iosDetails,
+    );
 
     final int id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-    await localNotifications.show(id, title, body, platformDetails, payload: null);
+    await localNotifications.show(
+      id,
+      title,
+      body,
+      platformDetails,
+      payload: null,
+    );
   }
 
   // ------------------------
@@ -121,12 +130,32 @@ class NotificationService implements NotificationSubject {
   Future<void> _saveDeviceToken(String token) async {
     try {
       await DioFactory.getDio().post(
-           '${ApiConstants.apiBaseUrl}SaveDeviceToken',
+        '${ApiConstants.apiBaseUrl}SaveDeviceToken',
         data: {'token': token},
       );
       if (kDebugMode) debugPrint('Device token saved: $token');
     } catch (e) {
       if (kDebugMode) debugPrint('Failed to save device token: $e');
+    }
+  }
+
+  Future<void> saveDeviceTokenAfterLogin() async {
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token == null) return;
+
+      await DioFactory.getDio().post(
+        '${ApiConstants.apiBaseUrl}SaveDeviceToken',
+        data: {'token': token},
+      );
+
+      if (kDebugMode) {
+        debugPrint('Device token saved after login: $token');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('Failed to save device token after login: $e');
+      }
     }
   }
 }

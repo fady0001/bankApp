@@ -1,3 +1,4 @@
+import 'package:banking_app/core/notifications/notification_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:banking_app/features/get_transactions.dart/data/repo/get_transactions_repo.dart';
 import 'package:banking_app/features/get_transactions.dart/data/models/transaction_item_model.dart';
@@ -32,6 +33,8 @@ class TransactionsCubit extends Cubit<TransactionsState> {
         if (allTransactions.isEmpty) {
            emit(TransactionsEmpty("No transactions found"));
         } else {
+                  await NotificationService().saveDeviceTokenAfterLogin();
+
            emit(TransactionsSuccess(allTransactions));
         }
       }

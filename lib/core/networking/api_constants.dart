@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String Url = "http://10.232.224.190:8000/";
+  static const String Url = "http://10.232.212.190:8000/";
 
   static const String api = "api/";
   static const String apiBaseUrl = Url + api;
