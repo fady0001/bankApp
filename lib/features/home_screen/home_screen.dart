@@ -22,16 +22,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
 
-  // قائمة الصفحات مع حقن الكيوبت الخاص بكل صفحة
-  // ملاحظة: نستخدم getIt لإنشاء الكيوبت الجديد لكل صفحة
   final List<Widget> _pages = [
-    // الصفحة 0: المعاملات
+    // Transactions
     BlocProvider(
       create: (context) => getIt<TransactionsCubit>(),
       child: const TransactionsScreen(), 
     ),
     
-    // الصفحة 1: إرسال استفسار
+    // SendInquiry
     BlocProvider(
       create: (context) => getIt<InquiryCubit>(),
       child: const SendInquiryScreen(),
@@ -44,9 +42,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final primaryColor = theme.colorScheme.primary;
 
     return Scaffold(
-      // --- AppBar ---
-      // يمكنك إزالة الـ AppBar من هنا إذا كانت الشاشات الداخلية (Transactions/Inquiry) تحتوي على AppBar خاص بها
-      // ولكننا سنبقيه هنا لضمان وجود زر تسجيل الخروج دائماً
       appBar: AppBar(
         title: Text(
           _currentIndex == 0 ? "My Transactions" : "Support & Inquiry",
@@ -64,15 +59,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-      // --- Body ---
-      // نستخدم IndexedStack للحفاظ على حالة الصفحات عند التنقل (اختياري)
-      // أو نعرض الصفحة مباشرة بناءً على الإندكس
       body: IndexedStack(
         index: _currentIndex,
         children: _pages,
       ),
 
-      // --- Bottom Navigation Bar ---
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           boxShadow: [
@@ -113,9 +104,9 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // دالة تسجيل الخروج (تم تحسين الكود قليلاً ليكون أنظف)
+
+  // logout method
   Future<void> _logout(BuildContext context) async {
-    // إظهار Loading
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -131,13 +122,12 @@ class _HomeScreenState extends State<HomeScreen> {
       };
       
       var dio = Dio();
-      // تأكد من أن ApiConstants.logout معرفة بشكل صحيح (مثلاً: "Logout")
       var response = await dio.get(
         '${ApiConstants.apiBaseUrl}${ApiConstants.logout}', 
         options: Options(headers: headers),
       );
 
-      if (context.mounted) Navigator.pop(context); // إغلاق الـ Loading
+      if (context.mounted) Navigator.pop(context);
 
       if (response.statusCode == 200) {
         await SharedPrefHelper.clearAllSecuredData();
@@ -153,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e) {
       if (context.mounted) {
-        Navigator.pop(context); // إغلاق الـ Loading
+        Navigator.pop(context);
         _showErrorSnackBar(context, "Error: $e");
       }
     }

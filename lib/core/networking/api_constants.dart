@@ -1,8 +1,8 @@
 class ApiConstants {
-  static const String Url = "http://10.232.212.190:8000/";
+  static const String url = "http://10.232.212.190:8000/";
 
   static const String api = "api/";
-  static const String apiBaseUrl = Url + api;
+  static const String apiBaseUrl = url + api;
   static const String login = "Login";
   static const String logout = "Logout";
   static const String getTransactionsForCustomar = "GetTransactionsForCustomar";
