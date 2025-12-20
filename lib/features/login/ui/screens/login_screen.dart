@@ -42,10 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 24.0,
-            vertical: 24.0,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,11 +63,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   ).textTheme.bodyLarge?.copyWith(color: Colors.grey),
                 ),
                 const SizedBox(height: 36),
-        
+
                 const LoginForm(),
-        
+
                 const SizedBox(height: 40),
-        
+
                 _buildLoginBlocListener(),
               ],
             ),
@@ -90,19 +87,18 @@ class _LoginScreenState extends State<LoginScreen> {
           success: (loginResponse) {
             FocusScope.of(context).unfocus();
 
-  if (loginResponse.role == 1) {
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      Routes.homeScreen,
-      (route) => false,
-    );
-  } else {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Access denied. You are not authorized."),
-        backgroundColor: Colors.red,
-      ),
-    );
-  }
+            if (loginResponse.role == 1) {
+              Navigator.of(
+                context,
+              ).pushNamedAndRemoveUntil(Routes.homeScreen, (route) => false);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text("Access denied. You are not authorized."),
+                  backgroundColor: Colors.red,
+                ),
+              );
+            }
           },
           error: (errorModel) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -131,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
             onPressed: isButtonEnabled
                 ? () {
                     FocusScope.of(context).unfocus();
-                    
+
                     context.read<LoginCubit>().emitLoginStates();
                   }
                 : null,

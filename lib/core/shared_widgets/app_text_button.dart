@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppTextButton extends StatelessWidget {
@@ -11,7 +10,7 @@ class AppTextButton extends StatelessWidget {
   final String buttonText;
   final TextStyle? textStyle;
   final VoidCallback? onPressed;
-  
+
   const AppTextButton({
     super.key,
     this.borderRadius,
@@ -35,9 +34,7 @@ class AppTextButton extends StatelessWidget {
         style: ButtonStyle(
           shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(
-                borderRadius ?? 16,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius ?? 16),
             ),
           ),
 
@@ -56,14 +53,11 @@ class AppTextButton extends StatelessWidget {
             ),
           ),
           fixedSize: WidgetStateProperty.all(
-            Size(
-              buttonWidth ?? double.maxFinite,
-              buttonHeight ?? 40,
-            ),
+            Size(buttonWidth ?? double.maxFinite, buttonHeight ?? 40),
           ),
         ),
         onPressed: onPressed,
-        
+
         child: Text(
           buttonText,
           style:

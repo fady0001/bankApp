@@ -9,14 +9,15 @@ class DioFactory {
   DioFactory._();
   static Dio? dio;
 
-  static  Dio getDio() {
+  // Returns a single Dio instance
+  static Dio getDio() {
     Duration timeOut = const Duration(seconds: 20);
     if (dio == null) {
       dio = Dio();
       dio!
         ..options.connectTimeout = timeOut
         ..options.receiveTimeout = timeOut;
-       addDioHeaders();
+      addDioHeaders();
       addDioInterceptor();
 
       return dio!;
@@ -24,20 +25,22 @@ class DioFactory {
       return dio!;
     }
   }
+
+  // Add default headers
   static void addDioHeaders() async {
     dio?.options.headers = {
       'Accept': 'application/json',
       'Authorization':
-      'Bearer ${await SharedPrefHelper.getSecuredString(SharedPrefKeys.userToken)}',
+          'Bearer ${await SharedPrefHelper.getSecuredString(SharedPrefKeys.userToken)}',
     };
   }
 
-  static void setTokenInHeaderAfterLogin(String token){
-    dio?.options.headers = {
-      'Authorization': 'Bearer $token',
-    };
-
+  // Update token after login
+  static void setTokenInHeaderAfterLogin(String token) {
+    dio?.options.headers = {'Authorization': 'Bearer $token'};
   }
+
+  // Log requests and responses
   static void addDioInterceptor() {
     dio?.interceptors.add(
       PrettyDioLogger(

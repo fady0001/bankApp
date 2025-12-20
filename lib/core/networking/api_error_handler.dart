@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
-import 'api_constants.dart';
 import 'api_error_model.dart';
 
 class ApiErrorHandler {
+
+  // Central handler for Dio errors
   static ApiErrorModel handle(dynamic error) {
     if (error is DioException) {
       switch (error.type) {
@@ -31,9 +32,8 @@ class ApiErrorHandler {
 }
 
 
-
+// Parse backend error response
 ApiErrorModel _handleError(dynamic data) {
-
     return ApiErrorModel(
         message: data['message']??"حدث خطا غير معروف",
         errors: data['errors'],

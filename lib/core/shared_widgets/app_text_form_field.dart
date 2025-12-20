@@ -1,7 +1,4 @@
-
-
 import 'package:flutter/material.dart';
-
 
 class AppTextFormField extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
@@ -40,30 +37,26 @@ class AppTextFormField extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    
     return TextFormField(
       keyboardType: keyboardType ?? TextInputType.text,
       textInputAction: textInputAction ?? TextInputAction.next,
-       
+
       // textDirection: TextDirection.rtl,
       // textAlign: TextAlign.right,
-
       controller: controller,
-      style: theme.textTheme.bodyLarge?.copyWith(
-        fontWeight: FontWeight.w500,
-      ),
+      style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
 
       cursorColor: colorScheme.primary,
-      // cursorColor: Colors.grey,
 
+      // cursorColor: Colors.grey,
       cursorErrorColor: Colors.red,
       mouseCursor: WidgetStateMouseCursor.textable,
 
       decoration: InputDecoration(
         filled: true,
         fillColor: colorScheme.surface,
-        // fillColor: ColorsManager.beaverlight,
 
+        // fillColor: ColorsManager.beaverlight,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(width: 2, color: colorScheme.primary),
           // borderSide: BorderSide(color: ColorsManager.beaver, width: 2),
@@ -93,14 +86,13 @@ class AppTextFormField extends StatelessWidget {
           borderSide: BorderSide(color: colorScheme.error, width: 2),
         ),
 
-
         hintText: hintText,
         suffixIcon: suffixIcon,
         hintStyle: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
         // hintStyle: TextStyle(color: Colors.grey),
         suffixIconColor: Colors.grey,
       ),
-      
+
       obscureText: isObscureText ?? false,
       // style: TextStyle(
       //   fontSize: context.setSp(14),

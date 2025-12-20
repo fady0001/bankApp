@@ -6,19 +6,21 @@ import 'notification_observer.dart';
 import 'notification_subject.dart';
 import '../networking/dio_factory.dart';
 
-class NotificationService implements NotificationSubject {
-  // Singleton
-  NotificationService._internal();
-  static final NotificationService _instance = NotificationService._internal();
-  factory NotificationService() => _instance;
+class ConcreteNotificationObservable implements NotificationObservable {
+
+
+  // Singleton instance
+  ConcreteNotificationObservable._internal();
+  static final ConcreteNotificationObservable _instance =
+      ConcreteNotificationObservable._internal();
+  factory ConcreteNotificationObservable() => _instance;
 
   final List<NotificationObserver> _observers = [];
 
-  // Local notifications plugin
   final FlutterLocalNotificationsPlugin localNotifications =
       FlutterLocalNotificationsPlugin();
 
-  // Observer Pattern
+
   @override
   void attach(NotificationObserver observer) {
     if (!_observers.contains(observer)) _observers.add(observer);
@@ -29,6 +31,7 @@ class NotificationService implements NotificationSubject {
     _observers.remove(observer);
   }
 
+  // Notify all observers
   @override
   void notifyObservers(RemoteMessage message, {bool tapped = false}) {
     for (final observer in _observers) {
@@ -36,26 +39,22 @@ class NotificationService implements NotificationSubject {
     }
   }
 
-  // ------------------------
-  // Initialization
-  // ------------------------
+  
+  // Initialize notifications
   Future<void> init() async {
     await _initLocalNotifications();
 
-    // طلب صلاحيات الإشعارات
     await FirebaseMessaging.instance.requestPermission(
       alert: true,
       badge: true,
       sound: true,
     );
 
-    // توكين الجهاز
     final token = await FirebaseMessaging.instance.getToken();
     if (token != null) await _saveDeviceToken(token);
-  if (token != null) await saveDeviceTokenAfterLogin();
+    if (token != null) await saveDeviceTokenAfterLogin();
     FirebaseMessaging.instance.onTokenRefresh.listen(_saveDeviceToken);
 
-    // الاستماع للإشعارات
     FirebaseMessaging.onMessage.listen((message) {
       notifyObservers(message, tapped: false);
     });
@@ -65,9 +64,6 @@ class NotificationService implements NotificationSubject {
     });
   }
 
-  // ------------------------
-  // Local Notifications
-  // ------------------------
   Future<void> _initLocalNotifications() async {
     const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -87,9 +83,11 @@ class NotificationService implements NotificationSubject {
     await localNotifications.initialize(initSettings);
   }
 
+
+  // Show local notification
   Future<void> showLocalNotification(Map<String, dynamic> data) async {
-    final String? title = data['title']?.toString() ?? 'إشعار جديد';
-    final String? body = data['body']?.toString() ?? '';
+    final String title = data['title']?.toString() ?? 'إشعار جديد';
+    final String body = data['body']?.toString() ?? '';
 
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
@@ -124,9 +122,8 @@ class NotificationService implements NotificationSubject {
     );
   }
 
-  // ------------------------
-  // Save token to backend
-  // ------------------------
+
+  // Save Device token to backend
   Future<void> _saveDeviceToken(String token) async {
     try {
       await DioFactory.getDio().post(

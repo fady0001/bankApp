@@ -21,13 +21,17 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(title: const Text("My Transactions")),
       body: BlocBuilder<TransactionsCubit, TransactionsState>(
         builder: (context, state) {
           if (state is TransactionsLoading) {
             return const Center(child: CircularProgressIndicator());
           } else if (state is TransactionsError) {
-            return Center(child: Text(state.error, style: const TextStyle(color: Colors.red)));
+            return Center(
+              child: Text(
+                state.error,
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
           } else if (state is TransactionsEmpty) {
             return Center(child: Text(state.message));
           } else if (state is TransactionsSuccess) {
@@ -47,20 +51,17 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   }
 
   Widget _buildTransactionItem(TransactionItemModel item) {
-    // تحديد لون وأيقونة بناءً على النوع
     Color amountColor = Colors.black;
     IconData icon = Icons.monetization_on;
-    
-    // يمكنك تحسين المنطق هنا بناء على الـ type القادم من الباك إند
+
     if (item.type == 'deposit' || item.type == 'received') {
       amountColor = Colors.green;
       icon = Icons.arrow_downward;
-    } else if (item.type == 'withdrawal' || item.type == 'transfer') { // assuming transfer is sent
+    } else if (item.type == 'withdrawal' || item.type == 'transfer') {
       amountColor = Colors.red;
       icon = Icons.arrow_upward;
     }
 
-    // تنسيق التاريخ
     String formattedDate = item.date?.split('T')[0] ?? '';
 
     return ListTile(

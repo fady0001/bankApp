@@ -1,8 +1,7 @@
-import 'package:banking_app/core/shared_widgets/app_text_formField.dart';
+import 'package:banking_app/core/shared_widgets/app_text_form_field.dart';
 import 'package:banking_app/features/login/logic/login_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -33,11 +32,11 @@ class _LoginFormState extends State<LoginForm> {
             },
           ),
           const SizedBox(height: 18),
-          
+
           AppTextFormField(
             hintText: 'Password',
             controller: cubit.passwordController,
-            isObscureText: isObscureText, 
+            isObscureText: isObscureText,
             textInputAction: TextInputAction.done,
             suffixIcon: GestureDetector(
               onTap: () {

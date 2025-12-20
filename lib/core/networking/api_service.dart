@@ -1,5 +1,3 @@
-
-import 'package:banking_app/features/get_transactions.dart/data/models/transaction_item_model.dart';
 import 'package:banking_app/features/get_transactions.dart/data/models/transactions_response.dart';
 import 'package:banking_app/features/inquiry_request/data/models/inquiry_request.dart';
 import 'package:banking_app/features/inquiry_request/data/models/inquiry_response.dart';
@@ -16,17 +14,15 @@ part 'api_service.g.dart';
 abstract class ApiService {
   factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
 
+  // User login
   @POST(ApiConstants.login)
-  Future<LoginResponse> login(
-      @Body() LoginRequest loginRequest,
-      );
+  Future<LoginResponse> login(@Body() LoginRequest loginRequest);
 
-
+  // Get customer transactions
   @GET(ApiConstants.getTransactionsForCustomar)
   Future<TransactionsResponse> getCustomerTransactions();
 
-@POST(ApiConstants.sendInquiry)
-  Future<InquiryResponse> sendInquiry(
-    @Body() InquiryRequest inquiryRequest,
-  );
+  // Send inquiry
+  @POST(ApiConstants.sendInquiry)
+  Future<InquiryResponse> sendInquiry(@Body() InquiryRequest inquiryRequest);
 }

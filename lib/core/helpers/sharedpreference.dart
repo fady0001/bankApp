@@ -68,6 +68,7 @@ class SharedPrefHelper {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.getString(key) ?? '';
   }
+  
   static setSecuredString (String key, String value) async{
 
     const flutterSecureeStorage = FlutterSecureStorage();
@@ -82,6 +83,7 @@ class SharedPrefHelper {
     return await flutterSecureeStorage.read(key:key) ?? '';
 
   }
+
 //logout
   static clearAllSecuredData() async{
     debugPrint('FlutterSecureStorage : all data has been cleared');
